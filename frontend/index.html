@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Task Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h1>Smart Task Analyzer</h1>
+
+  <section class="input-section">
+    <h2>Add Task</h2>
+    <label>
+      Title:
+      <input type="text" id="title" />
+    </label>
+    <label>
+      Due Date:
+      <input type="date" id="due_date" />
+    </label>
+    <label>
+      Estimated Hours:
+      <input type="number" id="hours" min="0" step="0.5" />
+    </label>
+    <label>
+      Importance (1-10):
+      <input type="number" id="importance" min="1" max="10" />
+    </label>
+    <label>
+      Dependencies (task IDs, comma separated):
+      <input type="text" id="dependencies" placeholder="e.g. 1,2" />
+    </label>
+
+    <button id="addTaskBtn">Add Task</button>
+  </section>
+
+  <section class="tasks-section">
+    <h2>Current Tasks</h2>
+    <pre id="tasksPreview">[]</pre>
+    <button id="analyzeBtn">Analyze Tasks</button>
+  </section>
+
+  <section class="output-section">
+    <h2>Results</h2>
+
+    <label>
+      Sorting Mode:
+      <select id="modeSelect">
+        <option value="smart">Smart Balance (API score)</option>
+        <option value="fastest">Fastest Wins (low effort)</option>
+        <option value="impact">High Impact (importance)</option>
+        <option value="deadline">Deadline Driven (due date)</option>
+      </select>
+    </label>
+
+    <div id="results"></div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
